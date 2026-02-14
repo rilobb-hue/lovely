@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>happy valentine’s day 💌</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Brush Script MT', cursive, system-ui, sans-serif;
+            background: linear-gradient(145deg, #ffdde1 0%, #f9c9d2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        /* floating balloons container */
+        .balloon-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 60px;
+            height: 80px;
+            background: rgba(255, 182, 193, 0.8);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: inset -5px -10px 10px rgba(0,0,0,0.05), 0 10px 15px rgba(0,0,0,0.1);
+            animation: floatUp 12s linear infinite;
+            transform-origin: center;
+            border: 1px solid rgba(255,255,240,0.5);
+        }
+
+        .balloon::before {
+            content: "▲";
+            position: absolute;
+            bottom: -18px;
+            left: 25px;
+            font-size: 22px;
+            color: #b34167;
+            transform: rotate(180deg);
+            text-shadow: 0 2px 3px rgba(0,0,0,0.2);
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            width: 1px;
+            height: 55px;
+            background: rgba(100, 50, 60, 0.5);
+            bottom: -70px;
+            left: 29px;
+            transform: rotate(2deg);
+            border-left: 1px dashed #a35c74;
+        }
+
+        /* different colors & sizes */
+        .balloon:nth-child(1) { left: 15%; width: 55px; height: 75px; background: #ffb3c6; animation-delay: 0s; animation-duration: 14s; }
+        .balloon:nth-child(2) { left: 30%; width: 65px; height: 88px; background: #ff9eb5; animation-delay: 2s; animation-duration: 16s; }
+        .balloon:nth-child(3) { left: 50%; width: 50px; height: 70px; background: #ffc1cc; animation-delay: 1s; animation-duration: 12s; }
+        .balloon:nth-child(4) { left: 70%; width: 70px; height: 95px; background: #ffa5b9; animation-delay: 4s; animation-duration: 18s; }
+        .balloon:nth-child(5) { left: 85%; width: 60px; height: 82px; background: #ffd1dc; animation-delay: 3s; animation-duration: 15s; }
+        .balloon:nth-child(6) { left: 5%; width: 58px; height: 78px; background: #fba0b3; animation-delay: 5s; animation-duration: 13s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(3deg); opacity: 0.9; bottom: -10%; }
+            100% { transform: translateY(-120vh) rotate(-5deg); opacity: 0.2; }
+        }
+
+        /* main card */
+        .card {
+            background: rgba(255, 245, 245, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 30px 50px rgba(210, 70, 110, 0.3), 0 0 0 8px #fff0f3 inset;
+            padding: 2.8rem 2.2rem;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            border: 2px solid white;
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #b32e5a;
+            text-shadow: 3px 3px 0 #ffe2e9;
+            letter-spacing: 1px;
+            font-family: 'Brush Script MT', cursive, 'Segoe UI', sans-serif;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        h1 span {
+            font-size: 3.5rem;
+            animation: heartbeat 1.3s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            35% { transform: scale(1.1); }
+            45% { transform: scale(1.3); }
+            55% { transform: scale(1); }
+        }
+
+        .button-panel {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 2rem 0 1rem;
+            position: relative;
+        }
+
+        .btn {
+            font-size: 2.2rem;
+            font-weight: bold;
+            padding: 0.8rem 2.5rem;
+            border: none;
+            border-radius: 60px;
+            background: white;
+            box-shadow: 0 10px 0 #c1446d, 0 6px 25px rgba(255, 80, 120, 0.5);
+            color: #c1446d;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            min-width: 160px;
+            letter-spacing: 2px;
+            border: 2px solid #ffb3c6;
+            font-family: 'Segoe UI', cursive, sans-serif;
+            position: relative;
+            z-index: 50;
+        }
+
+        .btn-yes {
+            background: #ffd9e2;
+            color: #a12b4a;
+            box-shadow: 0 8px 0 #a12b4a, 0 6px 20px #ff98af;
+        }
+
+        .btn-no {
+            background: #ffe6eb;
+            color: #b34e6b;
+            box-shadow: 0 8px 0 #b34e6b, 0 6px 20px #d97a96;
+            position: relative;
+            cursor: default; /* will be overridden by inline style but keep */
+            transition: all 0.2s ease;
+        }
+
+        .btn-no:active {
+            /* prevents any default click flash */
+            background: #ffe6eb;
+        }
+
+        /* second page (hidden by default) */
+        .page-two {
+            display: none;
+        }
+
+        .page-one {
+            display: block;
+        }
+
+        .heart-message {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 80px 20px 80px 20px;
+            padding: 2.5rem 2.2rem;
+            box-shadow: 0 20px 30px rgba(200, 100, 130, 0.3);
+            border: 4px solid white;
+        }
+
+        .heart-message p {
+            font-size: 1.8rem;
+            line-height: 1.4;
+            color: #a1355a;
+            font-weight: 500;
+            text-shadow: 1px 1px white;
+            white-space: pre-line;
+            font-family: 'Georgia', 'Times New Roman', cursive;
+            word-break: break-word;
+        }
+
+        .heart-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            font-size: 3rem;
+            margin: 20px 0 10px;
+            color: #d43f73;
+            filter: drop-shadow(0 4px 4px #fcaac0);
+            flex-wrap: wrap;
+        }
+
+        .heart-decoration span {
+            animation: twinkle 2s infinite;
+        }
+
+        .heart-decoration span:nth-child(2) { animation-delay: 0.3s; }
+        .heart-decoration span:nth-child(3) { animation-delay: 0.6s; }
+        .heart-decoration span:nth-child(5) { animation-delay: 0.5s; }
+        .heart-decoration span:nth-child(6) { animation-delay: 0.2s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.7; transform: scale(1); }
+        }
+
+        .back-home {
+            margin-top: 30px;
+        }
+
+        .back-home .btn {
+            font-size: 1.3rem;
+            padding: 0.5rem 1.5rem;
+            min-width: auto;
+            box-shadow: 0 5px 0 #b3627a;
+        }
+
+        .footnote {
+            margin-top: 2rem;
+            color: #b34567;
+            font-size: 1.2rem;
+        }
+
+        /* responsive */
+        @media (max-width: 550px) {
+            .btn { font-size: 1.8rem; min-width: 130px; }
+            h1 { font-size: 2.4rem; }
+        }
+
+        /* disable accidental highlighting on no */
+        .no-move {
+            position: relative;
+            transition: left 0.15s ease, top 0.15s ease, right 0.15s ease, bottom 0.15s ease;
+            will-change: left, top;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- floating balloons background -->
+    <div class="balloon-container">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon" style="left:20%; width:45px; height:65px; background:#feb1c2; animation-delay:7s;"></div>
+        <div class="balloon" style="left:92%; width:55px; height:75px; background:#ffb8c9; animation-delay:1s;"></div>
+    </div>
+
+    <!-- PAGE 1 (visible) -->
+    <div id="page1" class="card page-one">
+        <h1>
+            <span>💖</span> Be my Valentine? <span>💖</span>
+        </h1>
+        <div class="button-panel" id="buttonPanel">
+            <button class="btn btn-yes" id="yesBtn">YES</button>
+            <button class="btn btn-no" id="noBtn">NO</button>
+        </div>
+        <div class="footnote">
+            (don't even try to click No 😘)
+        </div>
+    </div>
+
+    <!-- PAGE 2 (hidden initially) with hearts around the special text -->
+    <div id="page2" class="card page-two">
+        <div class="heart-message">
+            <div class="heart-decoration">
+                <span>💗</span><span>💓</span><span>💖</span><span>💕</span>
+            </div>
+            <p>
+                You're my best friend.<br>
+                The person I can tell all my secrets to,<br>
+                the first person I want to talk to when I wake up,<br>
+                and last person I want to talk to before I drift off to sleep.<br>
+                When something good happens to me,<br>
+                you're the first person I tell.<br>
+                When I'm troubled by something,<br>
+                you're the one I go to for comfort and support.<br>
+                But you're so much more than that. You're the love of my life.<br>
+                You're my friend, my lover, my comfort, and my strength.<br>
+                I am so lucky to have you.
+            </p>
+            <div class="heart-decoration">
+                <span>💞</span><span>💘</span><span>💝</span><span>💟</span>
+            </div>
+        </div>
+        <!-- optional tiny back button (just for demo, but you can ignore) -->
+        <div class="back-home">
+            <button class="btn" id="backBtn" style="font-size:1.2rem;">💌 forever 💌</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // get elements
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const backBtn = document.getElementById('backBtn'); // optional
+
+            // make no button move away on hover OR on attempt to click/touch
+            const noButton = noBtn;
+            const panel = document.getElementById('buttonPanel');
+            const panelRect = panel.getBoundingClientRect();
+
+            // safety: store initial position (inline if needed)
+            // noBtn is absolutely positioned relative to panel? no, it's static. we use transform or relative positioning
+            // we will set position relative on panel and noBtn absolute? 
+            // simpler: wrap them in a container with relative, make button absolute? but then it changes layout. 
+            // Better use flex but alter margin or use relative shifting. to keep layout stable we can use a ghost translation.
+            // we set noBtn to relative and use left/top. but left/top move it relative to its static position.
+            // set button panel to relative, noBtn to position: absolute? but that would break flex alignment.
+            // Let's keep flex but use transform: translate(x,y) to move without affecting layout. That is perfect.
+            // noButton.style.transition = 'transform 0.15s ease';
+            // we will generate random dx, dy within a radius. keep inside panel.
+
+            // However we want it to be nearly impossible to click, so we move it on mouseover (or touch start)
+            // Also we move it on any attempt to click (mousedown, but we also need to handle touch)
+            // Use 'mouseenter', 'click', 'touchstart' – but moving on mouseenter is enough, plus click will also move before click registers.
+            // Since click only triggers if mouse down & up on same element, moving on mouseenter ensures it's gone when you try to click.
+
+            let moveCount = 0;
+
+            function moveNoButton() {
+                if (!noButton) return;
+
+                // get viewport / panel boundaries
+                const panelRect = panel.getBoundingClientRect();
+                const btnRect = noButton.getBoundingClientRect();
+
+                // max offset relative to button's original position (in px)
+                const maxShift = 180; // big enough to fly around
+                // random shift within a rectangle that stays inside panel
+                let dx = (Math.random() * 2 - 1) * maxShift;
+                let dy = (Math.random() * 2 - 1) * maxShift;
+
+                // but we need to ensure button stays roughly inside panel visible area 
+                // let's calculate new potential left/top relative to current position if we use translate.
+                // we apply transform: translate(${dx}px, ${dy}px) – keep within visual area:
+                // but it might go outside panel – that's fine, but we can limit.
+                // make it move away drastically but not too far from mouse.
+
+                // extra: avoid button going off screen too much? just for fun we let it roam inside body.
+                // but we want it reachable only by luck? no, it should be tricky but not impossible. We'll keep relative to panel.
+                // But transform can push it outside. we'll set to large values but keep inside by clamping?
+                // simpler: we just move drastically but always within viewport edges considering button size.
+                const viewportW = window.innerWidth;
+                const viewportH = window.innerHeight;
+                const btnW = btnRect.width;
+                const btnH = btnRect.height;
+
+                // get current button position relative to viewport
+                const currentX = btnRect.left;
+                const currentY = btnRect.top;
+
+                // new proposed position (center based)
+                let newX = currentX + dx;
+                let newY = currentY + dy;
+
+                // clamp to keep fully visible (with small margin)
+                newX = Math.max(5, Math.min(viewportW - btnW - 5, newX));
+                newY = Math.max(5, Math.min(viewportH - btnH - 5, newY));
+
+                // calculate actual delta from original position
+                const finalDx = newX - currentX;
+                const finalDy = newY - currentY;
+
+                // apply transform
+                noButton.style.transform = `translate(${finalDx}px, ${finalDy}px)`;
+                noButton.style.transition = 'transform 0.2s cubic-bezier(0.2, 0.8, 0.4, 1)';
+            }
+
+            // Event listeners: mouseenter, click, touchstart, mousedown (for extra meanness)
+            function evadeHandler(e) {
+                e.preventDefault();   // avoid any accidental click through
+                e.stopPropagation();   // just for safety
+                moveNoButton();
+            }
+
+            // attach multiple events
+            noButton.addEventListener('mouseenter', evadeHandler);
+            noButton.addEventListener('mousedown', evadeHandler);
+            noButton.addEventListener('touchstart', evadeHandler, { passive: false });
+            noButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                moveNoButton(); // also move if somehow clicked (just to be safe)
+            });
+
+            // Also move when mouse moves over panel? but that would be too annoying, keep current.
+            // Also move on window resize to reset? nah.
+
+            // But we want "Yes" to show page 2
+            yesBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                page1.style.display = 'none';
+                page2.style.display = 'block';
+            });
+
+            // optional back button just to see page1 again (but we keep page2 content)
+            if (backBtn) {
+                backBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    page1.style.display = 'block';
+                    page2.style.display = 'none';
+                    // reset no button position? fine
+                    noButton.style.transform = `translate(0,0)`;
+                });
+            }
+
+            // when going back to page1, no button transform reset is fine.
+            // ensure on any interaction no button stays mad.
+            // also maybe move no button initially a bit to show it's alive
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    moveNoButton(); // first tease
+                }, 300);
+            });
+
+            // also move when user tries to get close with mouse over panel? optionally
+            // but we keep simple.
+
+            // one more: if they hover near it, but already covered by mouseenter
+
+            // but because we prevent default on touch/mousedown, the click on yes is safe? yes, we only target noBtn.
+            // ensure yes button works normally
+            yesBtn.addEventListener('mouseenter', (e) => {}); // nothing
+
+            // also move the button on window scroll? no thanks.
+
+            // final trick: move also on any mouse move near? not needed.
+
+            // ensure the no button style "transform" doesn't interfere with clicking yes? no.
+            // Add a little extra randomness: occasionally move on mouse move within panel? we can keep as easter egg
+
+            // but we also need that the NO button stays interactive for moving, pointer-events auto (default)
+            // If user manages to click no? we already preventDefault, plus we call move. But they might get if they're lightning fast.
+            // let's add a listener for noBtn click to show an alert? But request says not clickable, so we move AND we can also ignore.
+            // optionally we add a fake 'click' that does nothing
+            noButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                moveNoButton();
+            }, true);
+
+            // make the no button never trigger page2
+            // final safety: if noBtn somehow gets click, move it.
+        })();
+    </script>
+    <!-- small extra inline tweak: keep balloons visible & text pretty -->
+    <div style="display: none;">interactivity hearts</div>
+</body>
+</html>
